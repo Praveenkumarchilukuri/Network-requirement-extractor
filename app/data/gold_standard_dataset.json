@@ -1,0 +1,225 @@
+[
+  {
+    "id": "spec-001",
+    "title": "5G URLLC Industrial Robot Control Slice",
+    "category": "5G Telecom (3GPP)",
+    "raw_text": "The 5G Ultra-Reliable Low-Latency Communication (URLLC) slice for industrial robotics requires a guaranteed bandwidth of 100 Mbps with burst capacity up to 250 Mbps. Maximum one-way latency must not exceed 1 ms, with delay variation (jitter) under 200 microseconds. Packet loss rate must remain strictly below 10^-5 (0.001 percent) with 99.999% availability. Transport utilizes UDP with gRPC application telemetry over IPv6. Mutual TLS 1.3 authentication is mandatory with Active-Standby link redundancy.",
+    "ground_truth": {
+      "traffic_class": "MISSION_CRITICAL_DATA",
+      "priority": "CRITICAL",
+      "guaranteed_mbps": 100.0,
+      "peak_mbps": 250.0,
+      "max_one_way_latency_ms": 1.0,
+      "max_jitter_ms": 0.2,
+      "max_packet_loss_percent": 0.001,
+      "availability_percent": 99.999,
+      "transport_protocol": [
+        "UDP"
+      ],
+      "application_protocol": "gRPC",
+      "encryption": "TLS 1.3",
+      "redundancy": "Active-Standby"
+    }
+  },
+  {
+    "id": "spec-002",
+    "title": "High-Frequency Financial Trading WAN Link",
+    "category": "Financial Markets",
+    "raw_text": "Equities exchange colocation interconnect requires committed bandwidth of 10 Gbps and peak burst rate of 40 Gbps for FIX market data feeds. End-to-end one-way latency must stay below 0.5 ms with maximum jitter of 50 microseconds. Availability target is 99.9999% (six nines) with zero allowable retransmission delay. Uses TCP and UDP multicast feeds with MACsec hardware encryption and Dual-Homed active-active optical paths.",
+    "ground_truth": {
+      "traffic_class": "MISSION_CRITICAL_DATA",
+      "priority": "CRITICAL",
+      "guaranteed_mbps": 10000.0,
+      "peak_mbps": 40000.0,
+      "max_one_way_latency_ms": 0.5,
+      "max_jitter_ms": 0.05,
+      "max_packet_loss_percent": null,
+      "availability_percent": 99.9999,
+      "transport_protocol": [
+        "TCP",
+        "UDP"
+      ],
+      "application_protocol": null,
+      "encryption": "MACsec",
+      "redundancy": "Active-Active"
+    }
+  },
+  {
+    "id": "spec-003",
+    "title": "Telehealth 4K Robotic Surgery Stream",
+    "category": "Healthcare / Telemedicine",
+    "raw_text": "Remote laparoscopic robotic surgical stream requires sustained 50 Mbps bandwidth for uncompressed 4K video streams with peak requirement of 80 Mbps. One-way latency must not exceed 25 ms and jitter must remain under 5 ms. Packet loss must not exceed 0.01% with 99.999% SLA availability. Transport runs via UDP with RTSP media signaling. Must enforce HIPAA compliance, IPsec VPN tunnel isolation, and Active-Standby backup connectivity.",
+    "ground_truth": {
+      "traffic_class": "VIDEO",
+      "priority": "HIGH",
+      "guaranteed_mbps": 50.0,
+      "peak_mbps": 80.0,
+      "max_one_way_latency_ms": 25.0,
+      "max_jitter_ms": 5.0,
+      "max_packet_loss_percent": 0.01,
+      "availability_percent": 99.999,
+      "transport_protocol": [
+        "UDP"
+      ],
+      "application_protocol": "RTSP",
+      "encryption": "IPsec",
+      "redundancy": "Active-Standby"
+    }
+  },
+  {
+    "id": "spec-004",
+    "title": "Smart Grid Substation SCADA Control",
+    "category": "Critical Infrastructure / Energy",
+    "raw_text": "IEC 61850 substation synchrophasor telemetry requires 20 Mbps guaranteed throughput for Modbus-TCP and GOOSE messaging. Transit latency must stay under 4 ms with maximum jitter of 1 ms. Maximum packet loss is 0.05% with availability target of 99.999%. The network must support IEEE 1588 PTP precision timing over TCP with Ring Topology redundancy and TLS 1.3 encryption.",
+    "ground_truth": {
+      "traffic_class": "MISSION_CRITICAL_DATA",
+      "priority": "CRITICAL",
+      "guaranteed_mbps": 20.0,
+      "peak_mbps": null,
+      "max_one_way_latency_ms": 4.0,
+      "max_jitter_ms": 1.0,
+      "max_packet_loss_percent": 0.05,
+      "availability_percent": 99.999,
+      "transport_protocol": [
+        "TCP"
+      ],
+      "application_protocol": "Modbus-TCP",
+      "encryption": "TLS 1.3",
+      "redundancy": "Ring Topology"
+    }
+  },
+  {
+    "id": "spec-005",
+    "title": "Enterprise Cloud DirectConnect Interconnect",
+    "category": "Cloud Infrastructure",
+    "raw_text": "Hybrid multi-cloud interconnect SLA specifies 1 Gbps dedicated bandwidth with burst capability up to 2 Gbps. Maximum RTT latency is 15 ms and jitter must be under 3 ms. Packet loss allowance is 0.1% with 99.95% availability. Protocol stack involves BGP routing peering over TCP with IPsec encryption and ECMP (Equal-Cost Multi-Path) dual router redundancy.",
+    "ground_truth": {
+      "traffic_class": "BEST_EFFORT",
+      "priority": "MEDIUM",
+      "guaranteed_mbps": 1000.0,
+      "peak_mbps": 2000.0,
+      "max_one_way_latency_ms": 15.0,
+      "max_jitter_ms": 3.0,
+      "max_packet_loss_percent": 0.1,
+      "availability_percent": 99.95,
+      "transport_protocol": [
+        "TCP"
+      ],
+      "application_protocol": "BGP",
+      "encryption": "IPsec",
+      "redundancy": "ECMP (Equal-Cost Multi-Path)"
+    }
+  },
+  {
+    "id": "spec-006",
+    "title": "Industrial IoT Smart Factory Sensor Array",
+    "category": "Manufacturing / IoT",
+    "raw_text": "Edge industrial IoT sensor cluster publishes sensor telemetry at 5 Mbps aggregate throughput over MQTT with TLS 1.3 mutual authentication. Latency requirement is relaxed with one-way delay under 200 ms and jitter under 50 ms. Packet loss tolerance is 0.5% with 99.9% availability target. Transport operates over TCP port 8883 with single-homed standard connectivity.",
+    "ground_truth": {
+      "traffic_class": "SENSING_TELEMETRY",
+      "priority": "MEDIUM",
+      "guaranteed_mbps": 5.0,
+      "peak_mbps": null,
+      "max_one_way_latency_ms": 200.0,
+      "max_jitter_ms": 50.0,
+      "max_packet_loss_percent": 0.5,
+      "availability_percent": 99.9,
+      "transport_protocol": [
+        "TCP"
+      ],
+      "application_protocol": "MQTT",
+      "encryption": "TLS 1.3",
+      "redundancy": "NONE"
+    }
+  },
+  {
+    "id": "spec-007",
+    "title": "Carrier-Grade SIP Trunking Voice Interconnect",
+    "category": "Telephony / VoIP",
+    "raw_text": "Carrier voice trunking interconnection requires 150 Mbps dedicated bandwidth supporting 2000 concurrent G.711 VoIP channels with EF (Expedited Forwarding) DSCP marking. Maximum one-way latency must be <= 50 ms and packet jitter <= 10 ms. Packet loss must not exceed 0.2% with 99.999% SLA availability. Protocols include SIP signaling and RTP media over UDP with TLS 1.2 signaling encryption and Active-Standby SBC redundancy.",
+    "ground_truth": {
+      "traffic_class": "VOICE",
+      "priority": "HIGH",
+      "guaranteed_mbps": 150.0,
+      "peak_mbps": null,
+      "max_one_way_latency_ms": 50.0,
+      "max_jitter_ms": 10.0,
+      "max_packet_loss_percent": 0.2,
+      "availability_percent": 99.999,
+      "transport_protocol": [
+        "UDP"
+      ],
+      "application_protocol": "SIP",
+      "encryption": "TLS 1.2",
+      "redundancy": "Active-Standby"
+    }
+  },
+  {
+    "id": "spec-008",
+    "title": "Autonomous Vehicle Fleet Telematics & V2X",
+    "category": "Automotive / V2X",
+    "raw_text": "Connected vehicle safety messaging requires 10 Mbps uplink with burst peaks up to 50 Mbps. Critical collision avoidance latency must be under 10 ms with jitter under 2 ms. Packet loss must stay below 0.005% with 99.999% availability. Uses CoAP and gRPC over UDP with DTLS encryption and Dual-Homed cellular base station connectivity.",
+    "ground_truth": {
+      "traffic_class": "MISSION_CRITICAL_DATA",
+      "priority": "CRITICAL",
+      "guaranteed_mbps": 10.0,
+      "peak_mbps": 50.0,
+      "max_one_way_latency_ms": 10.0,
+      "max_jitter_ms": 2.0,
+      "max_packet_loss_percent": 0.005,
+      "availability_percent": 99.999,
+      "transport_protocol": [
+        "UDP"
+      ],
+      "application_protocol": "gRPC",
+      "encryption": "DTLS",
+      "redundancy": "Dual-Homed"
+    }
+  },
+  {
+    "id": "spec-009",
+    "title": "LEO Satellite Constellation Ground Feeder",
+    "category": "Aerospace / Satellite",
+    "raw_text": "Low-Earth Orbit satellite downlink requires guaranteed 500 Mbps bandwidth per tracking dish with 1.2 Gbps burst. One-way propagation latency is 35 ms with delay variation (jitter) under 8 ms. Packet loss must not exceed 0.1% with availability of 99.95%. Transport employs QUIC and UDP with TLS 1.3 encryption and Active-Active ground station failover.",
+    "ground_truth": {
+      "traffic_class": "BEST_EFFORT",
+      "priority": "HIGH",
+      "guaranteed_mbps": 500.0,
+      "peak_mbps": 1200.0,
+      "max_one_way_latency_ms": 35.0,
+      "max_jitter_ms": 8.0,
+      "max_packet_loss_percent": 0.1,
+      "availability_percent": 99.95,
+      "transport_protocol": [
+        "UDP",
+        "QUIC"
+      ],
+      "application_protocol": null,
+      "encryption": "TLS 1.3",
+      "redundancy": "Active-Active"
+    }
+  },
+  {
+    "id": "spec-010",
+    "title": "Distributed GPU Cluster RoCEv2 Interconnect",
+    "category": "AI / High-Performance Computing",
+    "raw_text": "Distributed LLM training cluster fabric demands 400 Gbps non-blocking bandwidth per node with peak burst of 800 Gbps. Fabric latency must be under 2 microseconds (0.002 ms) with jitter under 0.5 microseconds (0.0005 ms). Lossless transmission requires 0.0% packet loss with 99.999% availability. Transport utilizes ROCE_V2 (RDMA over Converged Ethernet) over UDP with jumbo frame MTU of 9000 bytes and ECMP fabric redundancy.",
+    "ground_truth": {
+      "traffic_class": "MISSION_CRITICAL_DATA",
+      "priority": "CRITICAL",
+      "guaranteed_mbps": 400000.0,
+      "peak_mbps": 800000.0,
+      "max_one_way_latency_ms": 0.002,
+      "max_jitter_ms": 0.0005,
+      "max_packet_loss_percent": 0.0,
+      "availability_percent": 99.999,
+      "transport_protocol": [
+        "UDP",
+        "ROCE_V2"
+      ],
+      "application_protocol": null,
+      "encryption": "NONE",
+      "redundancy": "ECMP (Equal-Cost Multi-Path)"
+    }
+  }
+]

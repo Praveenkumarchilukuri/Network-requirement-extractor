@@ -1,0 +1,100 @@
+from enum import Enum
+
+class TrafficClass(str, Enum):
+    VOICE = "VOICE"
+    VIDEO = "VIDEO"
+    MISSION_CRITICAL_DATA = "MISSION_CRITICAL_DATA"
+    BEST_EFFORT = "BEST_EFFORT"
+    STREAMING_MEDIA = "STREAMING_MEDIA"
+    NETWORK_CONTROL = "NETWORK_CONTROL"
+    BULK_TRANSFER = "BULK_TRANSFER"
+    INTERACTIVE_GAMING = "INTERACTIVE_GAMING"
+    SENSING_TELEMETRY = "SENSING_TELEMETRY"
+
+class FlowDirection(str, Enum):
+    UNIDIRECTIONAL = "UNIDIRECTIONAL"
+    BIDIRECTIONAL = "BIDIRECTIONAL"
+    ASYMMETRIC = "ASYMMETRIC"
+
+class TransportProtocol(str, Enum):
+    TCP = "TCP"
+    UDP = "UDP"
+    SCTP = "SCTP"
+    ICMP = "ICMP"
+    QUIC = "QUIC"
+    ROCE_V2 = "ROCE_V2"
+    ANY = "ANY"
+
+class ApplicationProtocol(str, Enum):
+    HTTP_1_1 = "HTTP/1.1"
+    HTTP_2 = "HTTP/2"
+    HTTP_3 = "HTTP/3"
+    GRPC = "gRPC"
+    RTSP = "RTSP"
+    SIP = "SIP"
+    RTP = "RTP"
+    MQTT = "MQTT"
+    COAP = "CoAP"
+    BGP = "BGP"
+    OSPF = "OSPF"
+    DNS = "DNS"
+    SSH = "SSH"
+    REST = "REST"
+    WEBSOCKET = "WebSocket"
+    MODBUS = "Modbus-TCP"
+    PROFINET = "PROFINET"
+    UNKNOWN = "UNKNOWN"
+
+class IPVersion(str, Enum):
+    IPV4 = "IPv4"
+    IPV6 = "IPv6"
+    DUAL_STACK = "Dual-Stack"
+
+class EncryptionType(str, Enum):
+    NONE = "NONE"
+    TLS_1_2 = "TLS 1.2"
+    TLS_1_3 = "TLS 1.3"
+    IPSEC = "IPsec"
+    MACSEC = "MACsec"
+    DTLS = "DTLS"
+    WIREGUARD = "WireGuard"
+    CUSTOM = "Custom/Proprietary"
+
+class RedundancyModel(str, Enum):
+    NONE = "NONE"
+    ACTIVE_STANDBY = "Active-Standby"
+    ACTIVE_ACTIVE = "Active-Active"
+    ECMP = "ECMP (Equal-Cost Multi-Path)"
+    DUAL_HOMED = "Dual-Homed"
+    RING = "Ring Topology"
+    N_PLUS_ONE = "N+1 Redundancy"
+
+class PriorityTier(str, Enum):
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+    EMERGENCY = "EMERGENCY"
+
+class DSCPClass(str, Enum):
+    CS0 = "CS0 (Best Effort - 0)"
+    CS1 = "CS1 (Scavenger - 8)"
+    AF11 = "AF11 (Low Drop - 10)"
+    AF12 = "AF12 (Med Drop - 12)"
+    AF13 = "AF13 (High Drop - 14)"
+    CS2 = "CS2 (OAM - 16)"
+    AF21 = "AF21 (Low Drop - 18)"
+    AF22 = "AF22 (Med Drop - 20)"
+    AF23 = "AF23 (High Drop - 22)"
+    CS3 = "CS3 (Broadcast Video - 24)"
+    AF31 = "AF31 (Low Drop - 26)"
+    AF32 = "AF32 (Med Drop - 28)"
+    AF33 = "AF33 (High Drop - 30)"
+    CS4 = "CS4 (Real-time Interactive - 32)"
+    AF41 = "AF41 (Low Drop - 34)"
+    AF42 = "AF42 (Med Drop - 36)"
+    AF43 = "AF43 (High Drop - 38)"
+    CS5 = "CS5 (Signaling - 40)"
+    EF = "EF (Expedited Forwarding - 46)"
+    CS6 = "CS6 (Network Control - 48)"
+    CS7 = "CS7 (Network Control Reserve - 56)"

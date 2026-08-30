@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Network Requirement Extractor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation / Header -->
+    <header class="navbar">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">NetExtract AI</h1>
+          <p class="brand-subtitle">Automated Network Requirement Extraction &amp; Validation</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="extractor">Live Extractor</button>
+        <button class="nav-tab" data-tab="benchmarks">Evaluation &amp; Benchmark</button>
+        <button class="nav-tab" data-tab="about">Architecture</button>
+        <a href="/docs" target="_blank" class="nav-link">API Docs ↗</a>
+      </nav>
+
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span id="system-status">Engine Online</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: LIVE EXTRACTOR -->
+    <main id="tab-extractor" class="tab-content active">
+      <div class="workspace-grid">
+        <!-- Left Panel: Input & Settings -->
+        <section class="panel input-panel">
+          <div class="panel-header">
+            <h2>Technical Specification Input</h2>
+            <span class="badge badge-secondary">Unstructured Text / RFC</span>
+          </div>
+
+          <div class="sample-selector-group">
+            <label for="sample-select">Load Benchmark Sample Domain:</label>
+            <select id="sample-select" class="form-control">
+              <option value="">-- Select a Pre-Annotated Real-World Spec --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="spec-text">Specification Text / SLA Clause:</label>
+            <textarea id="spec-text" class="form-control text-input" rows="10" placeholder="Paste technical clauses, RFC snippets, SLA constraints, QoS requirements, latency targets, and protocol specifications here..."></textarea>
+            <div class="char-counter"><span id="char-count">0</span> characters</div>
+          </div>
+
+          <div class="config-row">
+            <div class="form-group">
+              <label for="extract-method">Extraction Strategy:</label>
+              <select id="extract-method" class="form-control">
+                <option value="hybrid" selected>Hybrid (NLP Rules + LLM Reasoning)</option>
+                <option value="rule_based">Deterministic Rule Matcher</option>
+                <option value="llm">LLM Structured Output Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="llm-provider">LLM Provider:</label>
+              <select id="llm-provider" class="form-control">
+                <option value="mock" selected>Zero-Dep Heuristic Engine (Local)</option>
+                <option value="gemini">Google Gemini (API Key)</option>
+                <option value="openai">OpenAI GPT-4o-mini (API Key)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-extract" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              Extract Requirements
+            </button>
+            <button id="btn-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </section>
+
+        <!-- Right Panel: Structured Extraction & Inspection -->
+        <section class="panel output-panel">
+          <div class="panel-header">
+            <h2>Structured Information Model</h2>
+            <div class="header-actions">
+              <span id="confidence-badge" class="badge badge-info">Confidence: --</span>
+              <span id="latency-badge" class="badge badge-secondary">Latency: --</span>
+            </div>
+          </div>
+
+          <!-- Empty State Placeholder -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">⚡</div>
+            <h3>No Requirements Extracted Yet</h3>
+            <p>Paste a specification on the left or select one of the pre-annotated samples, then click <strong>Extract Requirements</strong>.</p>
+          </div>
+
+          <!-- Extraction Results -->
+          <div id="results-container" class="results-container hidden">
+            <!-- Validation Alert Box -->
+            <div id="validation-alert" class="validation-alert-box alert-success">
+              <div class="alert-header">
+                <span id="validation-icon">✓</span>
+                <span id="validation-title">Validation Status: Clean</span>
+              </div>
+              <ul id="validation-messages" class="alert-list"></ul>
+              <div id="repair-action-container" class="repair-action hidden">
+                <button id="btn-auto-repair" class="btn btn-sm btn-warning">Auto-Repair Contradictions</button>
+              </div>
+            </div>
+
+            <!-- Visual Cards Grid -->
+            <div class="cards-grid">
+              <div class="metric-card">
+                <div class="card-title">QoS &amp; Traffic Profile</div>
+                <div class="metric-row"><span class="label">Traffic Class:</span> <span id="val-traffic-class" class="val-badge">--</span></div>
+                <div class="metric-row"><span class="label">Priority:</span> <span id="val-priority" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">Flow Direction:</span> <span id="val-flow-dir" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">DSCP Marking:</span> <span id="val-dscp" class="val-text">--</span></div>
+              </div>
+
+              <div class="metric-card">
+                <div class="card-title">Bandwidth Constraints</div>
+                <div class="metric-row"><span class="label">Guaranteed (CIR):</span> <span id="val-guaranteed-bw" class="val-highlight">--</span></div>
+                <div class="metric-row"><span class="label">Peak Burst (PIR):</span> <span id="val-peak-bw" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">Burst Size:</span> <span id="val-burst-size" class="val-text">--</span></div>
+              </div>
+
+              <div class="metric-card">
+                <div class="card-title">Latency &amp; Jitter SLA</div>
+                <div class="metric-row"><span class="label">Max One-Way:</span> <span id="val-latency" class="val-highlight">--</span></div>
+                <div class="metric-row"><span class="label">Max RTT:</span> <span id="val-rtt" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">Max Jitter:</span> <span id="val-jitter" class="val-text">--</span></div>
+              </div>
+
+              <div class="metric-card">
+                <div class="card-title">Reliability &amp; Availability</div>
+                <div class="metric-row"><span class="label">Packet Loss Max:</span> <span id="val-packet-loss" class="val-highlight">--</span></div>
+                <div class="metric-row"><span class="label">Availability SLA:</span> <span id="val-availability" class="val-highlight">--</span></div>
+              </div>
+
+              <div class="metric-card">
+                <div class="card-title">Protocol Stack</div>
+                <div class="metric-row"><span class="label">IP Version:</span> <span id="val-ip-version" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">Transport:</span> <span id="val-transports" class="val-badge">--</span></div>
+                <div class="metric-row"><span class="label">Application (L7):</span> <span id="val-app-proto" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">Ports:</span> <span id="val-ports" class="val-text">--</span></div>
+              </div>
+
+              <div class="metric-card">
+                <div class="card-title">Security &amp; Topology</div>
+                <div class="metric-row"><span class="label">Encryption:</span> <span id="val-encryption" class="val-badge">--</span></div>
+                <div class="metric-row"><span class="label">Redundancy:</span> <span id="val-redundancy" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">MTU Size:</span> <span id="val-mtu" class="val-text">--</span></div>
+                <div class="metric-row"><span class="label">VPN / Isolation:</span> <span id="val-vpn" class="val-text">--</span></div>
+              </div>
+            </div>
+
+            <!-- Export Formats Viewer -->
+            <div class="export-viewer-container">
+              <div class="export-tabs-row">
+                <div class="export-tabs">
+                  <button class="export-tab active" data-fmt="json">JSON Schema</button>
+                  <button class="export-tab" data-fmt="yaml">YAML Spec</button>
+                  <button class="export-tab" data-fmt="yang">IETF YANG Model</button>
+                </div>
+                <div class="export-actions">
+                  <button id="btn-copy-export" class="btn btn-sm btn-secondary">Copy</button>
+                  <button id="btn-download-export" class="btn btn-sm btn-primary">Download</button>
+                </div>
+              </div>
+              <pre id="export-code-block" class="code-display"></pre>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: BENCHMARK & EVALUATION -->
+    <main id="tab-benchmarks" class="tab-content">
+      <div class="benchmark-container">
+        <div class="benchmark-header-panel">
+          <div>
+            <h2>Annotated Gold-Standard Evaluation Suite</h2>
+            <p class="text-muted">Rigorous benchmarking across 10 multi-domain technical specifications (5G URLLC, HFT, Telehealth, SCADA, Cloud, IoT, RoCEv2).</p>
+          </div>
+          <button id="btn-run-benchmark" class="btn btn-primary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Run Full Benchmark Suite
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Schema Compliance</div>
+            <div id="kpi-compliance" class="kpi-value">--</div>
+            <div class="kpi-sub">Pydantic model conformance</div>
+          </div>
+          <div class="kpi-card highlight-kpi">
+            <div class="kpi-label">Overall F1-Score</div>
+            <div id="kpi-f1" class="kpi-value">--</div>
+            <div class="kpi-sub">Combined extraction accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Numeric Tolerance F1 (±5%)</div>
+            <div id="kpi-numeric-f1" class="kpi-value">--</div>
+            <div class="kpi-sub">Bandwidth &amp; Latency parity</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Categorical F1</div>
+            <div id="kpi-categorical-f1" class="kpi-value">--</div>
+            <div class="kpi-sub">Protocols &amp; QoS classes</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Inference Latency</div>
+            <div id="kpi-latency" class="kpi-value">--</div>
+            <div class="kpi-sub">Per specification throughput</div>
+          </div>
+        </div>
+
+        <div class="panel benchmark-table-panel">
+          <h3>Per-Field Metric Breakdown</h3>
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Target Requirement Field</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>Evaluations</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-field-rows">
+              <tr><td colspan="6" class="text-center">Click "Run Full Benchmark Suite" to evaluate.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel benchmark-table-panel">
+          <h3>Gold-Standard Sample Evaluations</h3>
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Sample ID</th>
+                <th>Specification Title</th>
+                <th>Domain Category</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>Processing Time</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-sample-rows">
+              <tr><td colspan="7" class="text-center">No benchmark run yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: ARCHITECTURE & SYSTEM DESIGN -->
+    <main id="tab-about" class="tab-content">
+      <div class="about-container panel">
+        <h2>System Design &amp; Architecture</h2>
+        <p>This platform implements an automated information extraction and validation pipeline converting unstructured technical specifications and RFCs into machine-readable network requirement models.</p>
+        
+        <div class="arch-cards">
+          <div class="arch-card">
+            <h4>1. Ingestion &amp; Hybrid Extractor</h4>
+            <p>Employs deterministic regex parsing for numerical anchors (bandwidth, latency, jitter, loss) combined with contextual LLM slot filling for semantic classification.</p>
+          </div>
+          <div class="arch-card">
+            <h4>2. Unit Normalizer</h4>
+            <p>Automatically converts arbitrary units into standardized representations (e.g. <code>10 Gbps</code> &rarr; <code>10000.0 Mbps</code>, <code>200 microseconds</code> &rarr; <code>0.2 ms</code>, <code>10^-5</code> &rarr; <code>0.001%</code>).</p>
+          </div>
+          <div class="arch-card">
+            <h4>3. Semantic Validator &amp; Guardrails</h4>
+            <p>Enforces domain constraints: jitter cannot exceed latency, peak bandwidth &ge; CIR, and high-availability SLAs (&ge; 99.99%) mandate redundant path topology.</p>
+          </div>
+          <div class="arch-card">
+            <h4>4. IETF YANG &amp; JSON Modeling</h4>
+            <p>Exports extracted requirements into standard IETF YANG data models (RFC 8345 / RFC 8542) for integration into SDN controllers and intent-based orchestrators.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
